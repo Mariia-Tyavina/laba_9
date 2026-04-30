@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Трекер шагов</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #b5ddf7;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .header {
+            background-color: #0284c7;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .total {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            background-color: #f0f9ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            width: 100px;
+            font-weight: bold;
+        }
+
+        input {
+            padding: 8px;
+            width: 200px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-save {
+            background-color: #0284c7;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background-color: #0369a1;
+        }
+
+        .btn-clear {
+            background-color: #dc2626;
+            color: white;
+        }
+
+        .btn-clear:hover {
+            background-color: #b91c1c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f0f9ff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Трекер шагов</h1>
+        </div>
+
+        <div class="content">
+            <div class="total">
+                Всего шагов: {{ total }}
+            </div>
+
+            <form method="POST">
+                <div class="form-group">
+                    <label>Шаги:</label>
+                    <input type="number" name="steps" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Дата:</label>
+                    <input type="date" name="date" required>
+                </div>
+
+                <button class="btn-save">Сохранить</button>
+
+            </form>
+            <form method="POST">
+                <button class="btn-clear" name="clear" value="yes" class="btn-clear">Очистить всё</button>
+            </form>
+
+            <h3>История</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Шаги</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in entries %}
+                    <tr>
+                        <td>{{ entry.date }}</td>
+                        <td>{{ entry.steps }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="2">Нет записей</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>
